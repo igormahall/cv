@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Igor Sousa — Senior RF &amp; Manufacturing Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15181E;
+    --ink-soft:#4A525E;
+    --hair:#E6E8EC;
+    --paper:#FFFFFF;
+    --wash:#F6F8F8;
+    --signal:#0C6E72;
+    --signal-bright:#14A8AE;
+    --display:"Space Grotesk", system-ui, sans-serif;
+    --body:"Inter", system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:#EDEFEF;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:32px 16px;
+  }
+
+  .sheet{
+    max-width:880px;
+    margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 20px 60px rgba(20,24,30,.10);
+    border-radius:6px;
+    overflow:hidden;
+  }
+
+  /* ---------- Header ---------- */
+  .head{
+    padding:40px 44px 28px;
+    border-bottom:1px solid var(--hair);
+    position:relative;
+  }
+  .head .name{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(30px,6vw,46px);
+    letter-spacing:-.02em;
+    line-height:1.02;
+  }
+  .head .title{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--signal);
+    margin-top:8px;
+    letter-spacing:.01em;
+  }
+
+  /* spectrum signature */
+  .spectrum{
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    height:34px;
+    margin-top:18px;
+    opacity:.9;
+  }
+  .spectrum span{
+    width:4px;
+    background:linear-gradient(var(--signal-bright),var(--signal));
+    border-radius:2px 2px 0 0;
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scaleY(.45);}
+    50%{transform:scaleY(1);}
+  }
+  .spectrum span{transform-origin:bottom;}
+
+  .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px 22px;
+    margin-top:22px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .contact a{color:var(--ink-soft);text-decoration:none;}
+  .contact a:hover{color:var(--signal);}
+  .contact .k{color:var(--signal);}
+
+  /* ---------- Body grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:300px 1fr;
+  }
+  .aside{
+    background:var(--wash);
+    padding:32px 28px;
+    border-right:1px solid var(--hair);
+  }
+  .main{
+    padding:32px 36px;
+  }
+
+  /* ---------- Section primitives ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--hair);
+  }
+  .block{margin-bottom:28px;}
+  .block:last-child{margin-bottom:0;}
+
+  .summary{
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Experience ---------- */
+  .role{margin-bottom:24px;}
+  .role:last-child{margin-bottom:0;}
+  .role h3{
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .role .org{
+    font-size:13.5px;
+    color:var(--ink);
+    font-weight:500;
+    margin-top:2px;
+  }
+  .role .meta{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:3px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 14px;
+  }
+  .role ul{list-style:none;margin-top:11px;}
+  .role li{
+    position:relative;
+    padding-left:18px;
+    font-size:13.5px;
+    margin-bottom:7px;
+    color:var(--ink-soft);
+  }
+  .role li::before{
+    content:"";
+    position:absolute;
+    left:0;top:8px;
+    width:6px;height:6px;
+    border:1.5px solid var(--signal);
+    border-radius:50%;
+  }
+  .role li b{color:var(--ink);font-weight:600;}
+
+  /* ---------- Aside lists ---------- */
+  .skillgroup{margin-bottom:16px;}
+  .skillgroup:last-child{margin-bottom:0;}
+  .skillgroup .lbl{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink);
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tags span{
+    font-size:11.5px;
+    background:var(--paper);
+    border:1px solid var(--hair);
+    color:var(--ink-soft);
+    padding:3px 9px;
+    border-radius:20px;
+  }
+
+  .strengths{list-style:none;}
+  .strengths li{
+    font-size:13px;
+    color:var(--ink-soft);
+    padding-left:16px;
+    position:relative;
+    margin-bottom:6px;
+  }
+  .strengths li::before{
+    content:"›";
+    position:absolute;left:0;top:-1px;
+    color:var(--signal);
+    font-weight:700;
+  }
+
+  .edu .deg{font-size:13.5px;font-weight:600;color:var(--ink);}
+  .edu .spec{font-size:12.5px;color:var(--ink-soft);}
+  .edu .meta{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:2px;}
+  .edu .item{margin-bottom:14px;}
+  .edu .item:last-child{margin-bottom:0;}
+
+  .lang-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:13px;margin-bottom:6px;
+  }
+  .lang-row .lvl{font-family:var(--mono);font-size:11px;color:var(--signal);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    .grid{grid-template-columns:1fr;}
+    .aside{border-right:none;border-bottom:1px solid var(--hair);}
+    .head{padding:30px 24px 22px;}
+    .main{padding:26px 24px;}
+    .aside{padding:26px 24px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .spectrum span{animation:none;transform:scaleY(.7);}
+  }
+
+  /* ---------- Print / PDF ---------- */
+  @page{size:A4;margin:14mm;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .sheet{box-shadow:none;border-radius:0;max-width:none;}
+    .spectrum span{animation:none;transform:scaleY(.7);}
+    .role,.block{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="head">
+      <div class="name">Igor Sousa</div>
+      <div class="title">Senior RF &amp; Manufacturing Engineer · M.Sc. Computer Vision</div>
+
+      <div class="spectrum" aria-hidden="true">
+        <span style="height:60%;animation-delay:0s"></span>
+        <span style="height:90%;animation-delay:.2s"></span>
+        <span style="height:45%;animation-delay:.45s"></span>
+        <span style="height:100%;animation-delay:.1s"></span>
+        <span style="height:70%;animation-delay:.5s"></span>
+        <span style="height:85%;animation-delay:.3s"></span>
+        <span style="height:50%;animation-delay:.6s"></span>
+        <span style="height:95%;animation-delay:.15s"></span>
+        <span style="height:65%;animation-delay:.4s"></span>
+        <span style="height:80%;animation-delay:.55s"></span>
+        <span style="height:40%;animation-delay:.25s"></span>
+        <span style="height:75%;animation-delay:.35s"></span>
+      </div>
+
+      <div class="contact">
+        <span><span class="k">loc</span> Manaus, Amazonas — Brazil</span>
+        <span><span class="k">tel</span> <a href="tel:+5592981824405">+55 92 98182-4405</a></span>
+        <span><span class="k">mail</span> <a href="mailto:igormahall@gmail.com">igormahall@gmail.com</a></span>
+        <span><span class="k">in</span> <a href="https://www.linkedin.com/in/igormahall">linkedin.com/in/igormahall</a></span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ASIDE -->
+      <aside class="aside">
+        <div class="block">
+          <div class="eyebrow">Strengths</div>
+          <ul class="strengths">
+            <li>Problem-solving &amp; analytical thinking</li>
+            <li>Continuous learning &amp; adaptability</li>
+            <li>Process &amp; maintenance management</li>
+            <li>Collaboration in high-performing teams</li>
+          </ul>
+        </div>
+
+        <div class="block">
+          <div class="eyebrow">Technical Skills</div>
+
+          <div class="skillgroup">
+            <div class="lbl">RF &amp; Wireless</div>
+            <div class="tags">
+              <span>Spectrum analysis</span><span>RF compliance</span>
+              <span>SAR</span><span>OTA</span><span>TRP / TIS</span>
+            </div>
+          </div>
+
+          <div class="skillgroup">
+            <div class="lbl">Computer Vision</div>
+            <div class="tags">
+              <span>Face recognition</span><span>YOLO</span><span>Semantic segmentation</span>
+            </div>
+          </div>
+
+          <div class="skillgroup">
+            <div class="lbl">Programming</div>
+            <div class="tags">
+              <span>Python</span><span>C / C++</span><span>MATLAB</span>
+              <span>PostgreSQL</span><span>Django</span><span>Angular</span><span>Kotlin</span>
+            </div>
+          </div>
+
+          <div class="skillgroup">
+            <div class="lbl">Test Equipment</div>
+            <div class="tags">
+              <span>Anritsu</span><span>Rohde &amp; Schwarz</span><span>Agilent</span><span>Keysight</span>
+            </div>
+          </div>
+
+          <div class="skillgroup">
+            <div class="lbl">Manufacturing &amp; Quality</div>
+            <div class="tags">
+              <span>SMT</span><span>Binary flashing</span><span>Battery / audio test</span>
+              <span>KPI tracking</span><span>BI dashboards</span><span>Process optimization</span>
+            </div>
+          </div>
+
+          <div class="skillgroup">
+            <div class="lbl">Tools</div>
+            <div class="tags">
+              <span>Power BI</span><span>Jira</span><span>Confluence</span><span>MS Office</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="eyebrow">Languages</div>
+          <div class="lang-row"><span>Portuguese</span><span class="lvl">native</span></div>
+          <div class="lang-row"><span>English</span><span class="lvl">advanced</span></div>
+        </div>
+
+        <div class="block edu">
+          <div class="eyebrow">Education</div>
+          <div class="item">
+            <div class="deg">M.Sc. Electrical Engineering</div>
+            <div class="spec">Computer Vision · UFAM</div>
+            <div class="meta">2022 — 2024</div>
+          </div>
+          <div class="item">
+            <div class="deg">B.Sc. Electrical Engineering</div>
+            <div class="spec">Electronics specialization · UFAM</div>
+            <div class="meta">2007 — 2011</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <div class="block">
+          <div class="eyebrow">Profile</div>
+          <p class="summary">
+            Senior engineer with 13+ years in RF testing and smartphone manufacturing at Samsung,
+            combined with an M.Sc. in Computer Vision. Specialized in RF compliance, process
+            optimization and New Product Introduction — having led the launch of 300+ devices.
+            Data-driven in quality management and a continuous learner across emerging
+            technologies (5G, NTN, AI, Wi-Fi 7/8).
+          </p>
+        </div>
+
+        <div class="block">
+          <div class="eyebrow">Experience</div>
+
+          <div class="role">
+            <h3>Senior Engineer — RF &amp; Manufacturing Support</h3>
+            <div class="org">Samsung Eletrônica da Amazônia</div>
+            <div class="meta"><span>Feb 2012 — Present</span><span>Manaus, Brazil</span></div>
+            <ul>
+              <li>Led the introduction of <b>300+</b> smartphones, tablets, smartwatches and TWS devices, including Samsung and JDM products (Huaqin, Longcheer, Wingtech).</li>
+              <li>Reduced RF test false failures by <b>65%</b> through targeted process improvements and standardized best practices.</li>
+              <li>Built <b>BI dashboards</b> for KPI, MBO and quality-index monitoring, enabling data-driven decisions.</li>
+              <li>Led the <b>Jira &amp; Confluence</b> implementation for NPI and KPI tracking.</li>
+              <li>Stabilized RF processes — optimal shielding conditions and accurate TRP/TIS true-defect verification.</li>
+              <li>Created technical documentation (flow charts, work instructions) and trained engineers and technicians on testing and troubleshooting.</li>
+              <li>Provided technical support for production, field service and ISO audit compliance; managed test-equipment procurement and process inventory.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <h3>Junior Technician — Automatic Components Insertion Eng.</h3>
+            <div class="org">Placibrás da Amazônia S.A.</div>
+            <div class="meta"><span>Feb 2007 — Dec 2007</span><span>Manaus, Brazil</span></div>
+            <ul>
+              <li>Created technical documentation (work instructions, production orders) for new product introduction.</li>
+              <li>Defined SMT oven specifications, optimizing PCB soldering conditions.</li>
+              <li>Monitored manufacturing performance and proposed process improvements.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="eyebrow">International Experience</div>
+          <div class="role">
+            <h3>Samsung HQ — Business Trip</h3>
+            <div class="org">Gumi, South Korea</div>
+            <div class="meta"><span>Apr 2012</span></div>
+            <ul>
+              <li>Trained in new-model introduction, test-station setup and database security integration (S3).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="eyebrow">Training &amp; Projects</div>
+          <div class="role">
+            <h3>Keysight Technologies Symposium</h3>
+            <div class="meta"><span>2018 · 2023 · 2024 · 2025</span></div>
+            <ul>
+              <li>Next-generation RF: <b>5G</b>, Non-Terrestrial Networks (NTN), AI for NTN, <b>Wi-Fi 7 &amp; 8</b>.</li>
+              <li>Battery testing and optimization research.</li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
